@@ -37,7 +37,7 @@ blocks:
   id: variable
   parameters:
     comment: ''
-    value: '2000'
+    value: '4000'
   states:
     bus_sink: false
     bus_source: false
@@ -159,7 +159,7 @@ blocks:
     bus_structure: null
     coordinate: [920, 352.0]
     rotation: 0
-    state: enabled
+    state: disabled
 - name: blocks_wavfile_sink_0
   id: blocks_wavfile_sink
   parameters:
@@ -181,7 +181,7 @@ blocks:
     bus_structure: null
     coordinate: [912, 184.0]
     rotation: 0
-    state: disabled
+    state: enabled
 - name: lora_tx_0
   id: lora_tx
   parameters:
@@ -203,9 +203,33 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [344, 164.0]
+    coordinate: [280, 164.0]
     rotation: 0
     state: enabled
+- name: low_pass_filter_0
+  id: low_pass_filter
+  parameters:
+    affinity: ''
+    alias: ''
+    beta: '6.76'
+    comment: ''
+    cutoff_freq: '1200'
+    decim: '1'
+    gain: '1'
+    interp: '1'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    samp_rate: samp_rate
+    type: fir_filter_ccf
+    width: '500'
+    win: window.WIN_HAMMING
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [432, 76.0]
+    rotation: 0
+    state: disabled
 - name: qtgui_freq_sink_x_0
   id: qtgui_freq_sink_x
   parameters:
@@ -238,7 +262,7 @@ blocks:
     comment: ''
     ctrlpanel: 'False'
     fc: '0'
-    fftsize: '256'
+    fftsize: '1024'
     freqhalf: 'True'
     grid: 'False'
     gui_hint: ''
@@ -296,6 +320,8 @@ connections:
 - [blocks_message_strobe_0, strobe, lora_tx_0, in]
 - [blocks_multiply_xx_0, '0', blocks_complex_to_real_0, '0']
 - [lora_tx_0, '0', blocks_multiply_xx_0, '0']
+- [lora_tx_0, '0', low_pass_filter_0, '0']
+- [low_pass_filter_0, '0', blocks_multiply_xx_0, '0']
 
 metadata:
   file_format: 1

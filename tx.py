@@ -66,14 +66,14 @@ class tx(gr.top_block, Qt.QWidget):
         ##################################################
         self.samp_rate = samp_rate = 48000
         self.carrier_freq = carrier_freq = 16000
-        self.bandwidth = bandwidth = 2000
+        self.bandwidth = bandwidth = 4000
 
         ##################################################
         # Blocks
         ##################################################
 
         self.qtgui_freq_sink_x_0 = qtgui.freq_sink_f(
-            256, #size
+            1024, #size
             window.WIN_BLACKMAN_hARRIS, #wintype
             0, #fc
             samp_rate, #bw
@@ -123,7 +123,14 @@ class tx(gr.top_block, Qt.QWidget):
             samp_rate=samp_rate,
             sf=7,
          ldro_mode=2,frame_zero_padd=1280,sync_word=[0x12] )
-        self.blocks_null_sink_0 = blocks.null_sink(gr.sizeof_float*1)
+        self.blocks_wavfile_sink_0 = blocks.wavfile_sink(
+            '/home/ryo/projects/CSS/modulated.wav',
+            1,
+            samp_rate,
+            blocks.FORMAT_WAV,
+            blocks.FORMAT_PCM_16,
+            False
+            )
         self.blocks_multiply_xx_0 = blocks.multiply_vcc(1)
         self.blocks_message_strobe_0 = blocks.message_strobe(pmt.intern("TEST"), 1000)
         self.blocks_complex_to_real_0 = blocks.complex_to_real(1)
@@ -135,7 +142,7 @@ class tx(gr.top_block, Qt.QWidget):
         ##################################################
         self.msg_connect((self.blocks_message_strobe_0, 'strobe'), (self.lora_tx_0, 'in'))
         self.connect((self.analog_sig_source_x_0, 0), (self.blocks_multiply_xx_0, 1))
-        self.connect((self.blocks_complex_to_real_0, 0), (self.blocks_null_sink_0, 0))
+        self.connect((self.blocks_complex_to_real_0, 0), (self.blocks_wavfile_sink_0, 0))
         self.connect((self.blocks_complex_to_real_0, 0), (self.qtgui_freq_sink_x_0, 0))
         self.connect((self.blocks_multiply_xx_0, 0), (self.blocks_complex_to_real_0, 0))
         self.connect((self.lora_tx_0, 0), (self.blocks_multiply_xx_0, 0))
