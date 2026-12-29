@@ -52,7 +52,7 @@ blocks:
     alias: ''
     append: 'False'
     comment: ''
-    file: /home/ryo/projects/CSS/modurated.cf32
+    file: /home/ryo/projects/CSS/modulated.cf32
     type: complex
     unbuffered: 'False'
     vlen: '1'
